@@ -1,0 +1,21 @@
+class Solution {
+    public boolean isValidBST(TreeNode root) {
+        java.util.List<Integer> list = new java.util.ArrayList<>();
+        inorder(root, list);
+        for (int i = 1; i < list.size(); i++) {
+            if (list.get(i) <= list.get(i - 1)) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    public void inorder(TreeNode root, java.util.List<Integer> list) {
+        if (root == null) {
+            return;
+        }
+        inorder(root.left, list);
+        list.add(root.val);
+        inorder(root.right, list);
+    }
+}
